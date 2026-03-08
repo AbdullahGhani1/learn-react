@@ -52,3 +52,96 @@ export default tseslint.config({
    },
 });
 ```
+
+---
+
+### Bootstrap 5 Setup with React + Vite + Bun (Monorepo)
+
+A guide to integrating Bootstrap 5 with Sass into a React + Vite project using Bun as the package manager in a monorepo setup.
+
+---
+
+## 1. Install Dependencies
+
+From your app's package directory (e.g. `apps/web`):
+
+```sh
+# Core Bootstrap + Popper
+bun add bootstrap @popperjs/core
+
+# Sass (dev dependency for custom SCSS)
+bun add -d sass
+```
+
+---
+
+## 2. Configure Vite
+
+Update `vite.config.js` (or `vite.config.ts`):
+
+```js
+import { resolve } from 'path';
+
+export default {
+   root: resolve(__dirname, 'src'),
+   build: {
+      outDir: '../dist',
+   },
+   server: {
+      port: 8080,
+   },
+   // Silence Bootstrap Sass deprecation warnings
+   css: {
+      preprocessorOptions: {
+         scss: {
+            silenceDeprecations: [
+               'import',
+               'mixed-decls',
+               'color-functions',
+               'global-builtin',
+            ],
+         },
+      },
+   },
+};
+```
+
+> **Note:** The `silenceDeprecations` option suppresses known Bootstrap Sass warnings that appear with newer versions of the Dart Sass compiler.
+
+---
+
+## 3. Create the SCSS Entry File
+
+Create `src/scss/styles.scss` and import Bootstrap:
+
+```scss
+// Optional: Override Bootstrap variables before importing
+// $primary: #your-color;
+
+@import 'bootstrap/scss/bootstrap';
+```
+
+---
+
+## 4. Import Styles and Bootstrap JS in `main.tsx`
+
+Add the Bootstrap imports **before** the React root render in `src/main.tsx`:
+
+```tsx
+import './scss/styles.scss';
+import * as bootstrap from 'bootstrap';
+
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import App from './App.tsx';
+
+createRoot(document.getElementById('root')!).render(
+   <StrictMode>
+      <App />
+   </StrictMode>
+);
+```
+
+> **Import order matters** — SCSS and Bootstrap JS must be imported before React mounts the app to ensure styles and plugins are available on first render.
+
+---
