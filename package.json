@@ -1,47 +1,48 @@
 {
-  "name": "learn-react",
-  "module": "index.ts",
-  "type": "module",
-  "scripts": {
-    "dev": "bun dev index.ts",
-    "format": "prettier --write .",
-    "prepare": "husky",
-    "lint": "eslint .",
-    "04-ngchanger": "bun --filter 04-ngchanger run dev",
-    "03-tailwind-config": "bun --filter 03-tailwind-config run dev",
-    "06-currency-convertor": "bun --filter 06-currency-convertor run dev",
-    "05-password-generator": "bun --filter 05-password-generator run dev",
-    "07-react-router": "bun --filter 07-react-router run dev",
-    "03-pizza-menu": "bun --filter 03-pizza-menu run dev",
-    "05-steps": "bun --filter 05-steps run dev",
-    "todo": "bun --filter todo run start",
-    "3-expense-tracker": "bun --filter 3-expense-tracker run dev",
-    "4-course-goal": "bun --filter 4-course-goal run dev",
-    "5-user-data": "bun --filter 5-user-data run dev",
-    "6-user-login": "bun --filter 6-user-login run dev",
-    "learn-react-ts": "bun --filter learn-react-ts run dev",
-    "react-essential": "bun --filter react-essential run dev"
-  },
-  "private": true,
-  "workspaces": [
-    "projects/**"
-  ],
-  "devDependencies": {
-    "@eslint/eslintrc": "^3.3.1",
-    "@types/bun": "latest",
-    "@vitejs/plugin-react": "^5.1.4",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-config-standard": "^17.1.0",
-    "eslint-plugin-react": "^7.37.5",
-    "eslint-plugin-react-hooks": "^7.0.1",
-    "eslint-plugin-react-refresh": "^0.4.24",
-    "eslint-plugin-tailwindcss": "^3.18.2",
-    "husky": "^9.1.7",
-    "prettier": "^3.6.2",
-    "typescript-eslint": "^8.46.4",
-    "vite": "^7.3.1"
-  },
-  "peerDependencies": {
-    "typescript": "^5"
-  }
+   "name": "learn-react",
+   "module": "index.ts",
+   "type": "module",
+   "scripts": {
+      "dev": "bun dev index.ts",
+      "format": "prettier --write .",
+      "prepare": "husky",
+      "lint": "eslint .",
+      "04-ngchanger": "bun run --cwd projects/00_react/04-ngChanger dev",
+      "03-tailwind-config": "bun run --cwd projects/00_react/03-tailwind-config dev",
+      "06-currency-convertor": "bun run --cwd projects/00_react/06-currency-convertor dev",
+      "05-password-generator": "bun run --cwd projects/00_react/05-password-generator dev",
+      "07-react-router": "bun run --cwd projects/00_react/07-react-router dev",
+      "03-pizza-menu": "bun run --cwd projects/01_react_dev/03-pizza-menu dev",
+      "05-steps": "bun run --cwd projects/01_react_dev/05-steps dev",
+      "todo": "bun run --cwd projects/1-Getting_Started/todo start",
+      "3-expense-tracker": "bun run --cwd projects/3-expense-tracker dev",
+      "4-course-goal": "bun run --cwd projects/4-course-goal dev",
+      "5-user-data": "bun run --cwd projects/5-user-data dev",
+      "6-user-login": "bun run --cwd projects/6-user-login dev",
+      "learn-react-ts": "bun run --cwd projects/learn-react-ts/react-app dev",
+      "react-essential": "bun run --cwd projects/react-essential dev"
+   },
+   "private": true,
+   "workspaces": [
+      "projects/*",
+      "projects/*/*"
+   ],
+   "devDependencies": {
+      "@eslint/eslintrc": "^3.3.1",
+      "@types/bun": "latest",
+      "@vitejs/plugin-react": "^5.1.4",
+      "eslint-config-prettier": "^10.1.8",
+      "eslint-config-standard": "^17.1.0",
+      "eslint-plugin-react": "^7.37.5",
+      "eslint-plugin-react-hooks": "^7.0.1",
+      "eslint-plugin-react-refresh": "^0.4.24",
+      "eslint-plugin-tailwindcss": "^3.18.2",
+      "husky": "^9.1.7",
+      "prettier": "^3.6.2",
+      "typescript-eslint": "^8.46.4",
+      "vite": "^7.3.1"
+   },
+   "peerDependencies": {
+      "typescript": "^5"
+   }
 }
