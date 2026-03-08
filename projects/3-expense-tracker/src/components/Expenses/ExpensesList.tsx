@@ -1,8 +1,6 @@
-import React from 'react';
-
 import './ExpensesList.css';
 import ExpenseItem from './ExpenseItem';
-import { ExpenseListProps } from '../../interfaces';
+import type { ExpenseListProps } from '../../interfaces';
 function ExpensesList(props: ExpenseListProps) {
    if (props.items.length === 0) {
       return <h2 className="expenses-list__fallback">No Expenses Found.</h2>;

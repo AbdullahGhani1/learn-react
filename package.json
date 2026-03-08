@@ -6,7 +6,21 @@
     "dev": "bun dev index.ts",
     "format": "prettier --write .",
     "prepare": "husky",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "04-ngchanger": "bun --filter 04-ngchanger run dev",
+    "03-tailwind-config": "bun --filter 03-tailwind-config run dev",
+    "06-currency-convertor": "bun --filter 06-currency-convertor run dev",
+    "05-password-generator": "bun --filter 05-password-generator run dev",
+    "07-react-router": "bun --filter 07-react-router run dev",
+    "03-pizza-menu": "bun --filter 03-pizza-menu run dev",
+    "05-steps": "bun --filter 05-steps run dev",
+    "todo": "bun --filter todo run start",
+    "3-expense-tracker": "bun --filter 3-expense-tracker run dev",
+    "4-course-goal": "bun --filter 4-course-goal run dev",
+    "5-user-data": "bun --filter 5-user-data run dev",
+    "6-user-login": "bun --filter 6-user-login run dev",
+    "learn-react-ts": "bun --filter learn-react-ts run dev",
+    "react-essential": "bun --filter react-essential run dev"
   },
   "private": true,
   "workspaces": [
@@ -15,6 +29,7 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.1",
     "@types/bun": "latest",
+    "@vitejs/plugin-react": "^5.1.4",
     "eslint-config-prettier": "^10.1.8",
     "eslint-config-standard": "^17.1.0",
     "eslint-plugin-react": "^7.37.5",
@@ -23,7 +38,8 @@
     "eslint-plugin-tailwindcss": "^3.18.2",
     "husky": "^9.1.7",
     "prettier": "^3.6.2",
-    "typescript-eslint": "^8.46.4"
+    "typescript-eslint": "^8.46.4",
+    "vite": "^7.3.1"
   },
   "peerDependencies": {
     "typescript": "^5"

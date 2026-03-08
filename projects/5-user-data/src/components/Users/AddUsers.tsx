@@ -11,30 +11,32 @@ const AddUsers = (props: AddUsersProps) => {
    // const [enteredUserName, setEnteredUserName] = useState("");
    // const [enteredAge, setEnteredAge] = useState("");
    const [error, setError] = useState<{ title: string; message: string }>();
-   const nameInputRef = useRef<HTMLInputElement>();
-   const ageInputRef = useRef<HTMLInputElement>();
+   const nameInputRef = useRef<HTMLInputElement>(null);
+   const ageInputRef = useRef<HTMLInputElement>(null);
    console.log('render Component on Every Keystrock');
 
    const addUserHandler = (event: React.ChangeEvent<HTMLFormElement>) => {
       event.preventDefault();
-      const name = nameInputRef.current?.value;
-      const age = ageInputRef.current?.value;
+      const name = nameInputRef.current?.value || '';
+      const age = ageInputRef.current?.value || '';
       if (age.trim().length === 0 || name.trim().length === 0) {
          setError({
             title: 'Invalid input',
             message: 'Please enter a valid name and age (non-empty values).',
          });
+         return;
       }
       if (+age < 1) {
          setError({
             title: 'Invalid age',
             message: 'Please enter a valid age (> 0).',
          });
+         return;
       }
       // console.log(`userName\t${enteredUserName}\nage\t${enteredAge}`);
       props.onAddUser(name, +age);
-      nameInputRef.current.value = '';
-      ageInputRef.current.value = '';
+      if (nameInputRef.current) nameInputRef.current.value = '';
+      if (ageInputRef.current) ageInputRef.current.value = '';
       // setEnteredUserName("");
       // setEnteredAge("");
    };

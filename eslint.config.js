@@ -21,6 +21,7 @@ export default [
       ignores: [
          '**/node_modules/',
          '**/dist/',
+         '**/build/',
          '**/*.config.js',
          '**/components/ui/**/*',
       ],

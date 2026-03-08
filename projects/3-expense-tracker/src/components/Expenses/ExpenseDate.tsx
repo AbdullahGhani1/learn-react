@@ -1,4 +1,3 @@
-import React from 'react';
 import './ExpenseDate.css';
 interface Props {
    date: Date;
