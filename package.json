@@ -19,7 +19,7 @@
       "4-course-goal": "bun run --cwd projects/4-course-goal dev",
       "5-user-data": "bun run --cwd projects/5-user-data dev",
       "6-user-login": "bun run --cwd projects/6-user-login dev",
-      "learn-react-ts": "bun run --cwd projects/learn-react-ts/react-app dev",
+      "react-app": "bun run --cwd projects/learn-react-ts/react-app dev",
       "react-essential": "bun run --cwd projects/react-essential dev"
    },
    "private": true,
