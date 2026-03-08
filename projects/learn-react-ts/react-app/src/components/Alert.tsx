@@ -1,22 +1,24 @@
 import type { ReactNode } from 'react';
 
-interface Props {
+interface AlertProps {
    children: ReactNode;
    onClose: () => void;
+   variant?: 'primary' | 'success' | 'danger' | 'warning' | 'info';
 }
-const Alert = ({ children, onClose }: Props) => {
+const Alert = ({ children, onClose, variant = 'primary' }: AlertProps) => {
    return (
       <div
-         className="alert alert-primary alert-dismissible fade show"
+         className={`alert alert-${variant} alert-dismissible fade show app-alert`}
          role="alert"
       >
-         {children}
-
+         {' '}
+         <span className="alert-icon">ℹ</span>
+         <span>{children}</span>
          <button
             type="button"
             className="btn-close"
             onClick={onClose}
-            data-dismiss="alert"
+            data-bs-dismiss="alert"
             aria-label="Close"
          />
       </div>

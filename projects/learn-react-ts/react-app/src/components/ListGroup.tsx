@@ -1,7 +1,5 @@
 import { useState } from 'react';
 
-import Button from './Button';
-
 interface ListGroupProps {
    items: string[];
    heading: string;
@@ -9,31 +7,50 @@ interface ListGroupProps {
 }
 function ListGroup({ items, heading, onSelectedItem }: ListGroupProps) {
    const [selectedCity, setSelectedCity] = useState(-1);
-
+   const [search, setSearch] = useState('');
+   const filtered = items.filter((item) =>
+      item.toLowerCase().includes(search.toLowerCase())
+   );
    return (
-      <>
-         <h1 className="display-1">{heading}</h1>
-         <Button color="info" onClick={() => console.log('')}>
-            Filter
-         </Button>
-         {items.length === 0 && <p className="display-6">No City Found</p>}
-         <ul className="list-group container">
-            {items.map((item, index) => (
-               <li
-                  className={`list-group-item cursor-pointer ${
-                     selectedCity === index && 'active'
-                  }`}
-                  key={index}
-                  onClick={() => {
-                     setSelectedCity(index);
-                     onSelectedItem(item);
-                  }}
-               >
-                  {item}
-               </li>
-            ))}
-         </ul>
-      </>
+      <section className="list-section">
+         <div className="list-header">
+            <h2 className="list-heading">{heading}</h2>
+            <span className="list-badge">{filtered.length}</span>
+         </div>
+         <div className="search-wrap">
+            <span className="search-icon">⌕</span>
+            <input
+               className="search-input"
+               placeholder="Filter cities..."
+               value={search}
+               onChange={(e) => setSearch(e.target.value)}
+            />
+         </div>
+         {filtered.length === 0 ? (
+            <p className="empty-state">No cities match "{search}"</p>
+         ) : (
+            <ul className="city-list">
+               {filtered.map((item, index) => (
+                  <li
+                     key={item}
+                     className={`city-item ${selectedCity === index ? 'city-item--active' : ''}`}
+                     onClick={() => {
+                        setSelectedCity(index);
+                        onSelectedItem(item);
+                     }}
+                  >
+                     <span className="city-index">
+                        {String(index + 1).padStart(2, '0')}
+                     </span>
+                     <span className="city-name">{item}</span>
+                     {selectedCity === index && (
+                        <span className="city-check">✓</span>
+                     )}
+                  </li>
+               ))}
+            </ul>
+         )}
+      </section>
    );
 }
 export default ListGroup;

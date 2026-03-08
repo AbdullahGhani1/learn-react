@@ -9,6 +9,8 @@ import ListGroup from './components/ListGroup';
 
 function App() {
    const [alertVisible, setAlertVisible] = useState(false);
+   const [selectedCity, setSelectedCity] = useState<string | null>(null);
+
    const ohioCities: string[] = [
       'Columbus',
       'Cleveland',
@@ -45,33 +47,63 @@ function App() {
       console.log(item);
    };
    return (
-      <main>
-         <ExpandableText>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Doloremque
-            pariatur vitae, fugit sint molestiae non, cumque sit, libero atque
-            repellendus recusandae porro aliquid vel aspernatur autem repellat
-            quis. Repudiandae, eaque expedita natus ducimus id officiis
-            exercitationem omnis, nemo recusandae, dolorem architecto facere
-            dolor. Expedita quo modi veritatis eos nostrum autem possimus iure
-            tenetur repudiandae, distinctio voluptatum, doloribus dolore nobis.
-            Blanditiis, amet. Voluptatum praesentium repudiandae molestiae
-            repellat! Eos ea perferendis sed amet omnis odio? Doloribus, omnis
-            libero voluptatum itaque nulla deserunt unde aperiam provident ipsum
-            earum, repellat minus placeat corporis aliquid nesciunt recusandae.
-            Corrupti omnis, eaque sunt voluptatum laudantium illo dolore.
-         </ExpandableText>
-         <Like />
-         <Button color="primary" onClick={() => setAlertVisible(!alertVisible)}>
-            Toggle Alert
-         </Button>
+      <main className="app-root">
+         <header className="app-header">
+            <div>
+               <h1 className="header-title">
+                  Ohio <span>Cities</span>
+               </h1>
+            </div>
+            <div className="header-actions">
+               <Like />
+               <Button
+                  color="primary"
+                  onClick={() => setAlertVisible(!alertVisible)}
+               >
+                  {alertVisible ? 'Hide Alert' : 'Show Alert'}
+               </Button>
+            </div>
+         </header>
+
+         {/* Alert */}
          {alertVisible && (
-            <Alert onClose={() => setAlertVisible(false)}>Hello World</Alert>
+            <Alert onClose={() => setAlertVisible(false)}>
+               You're exploring Ohio's 30 largest cities. Click any to select.
+            </Alert>
          )}
-         <ListGroup
-            items={ohioCities}
-            heading="Cities"
-            onSelectedItem={handleSelectedItem}
-         />
+         {/* Main Grid */}
+         <div className="content-grid">
+            {/* Left Column */}
+            <div>
+               <div className="card">
+                  <p className="card-label">About</p>
+                  <ExpandableText maxChars={200}>
+                     Ohio is a state in the Midwestern United States, known for
+                     its diverse cities, rich industrial history, and vibrant
+                     cultural scene. From the bustling streets of Columbus — the
+                     state capital and largest city — to the cultural heartbeat
+                     of Cleveland and the scenic waterfront of Cincinnati,
+                     Ohio's urban landscape offers a remarkable variety of
+                     experiences. The state has been home to seven U.S.
+                     Presidents and continues to be a major hub for education,
+                     healthcare, and technology innovation in the American
+                     Midwest.
+                  </ExpandableText>
+                  {selectedCity && (
+                     <div className="selected-toast">
+                        Selected: <strong>{selectedCity}</strong>
+                     </div>
+                  )}
+               </div>
+            </div>
+
+            {/* Right Column — City List */}
+            <ListGroup
+               items={ohioCities}
+               heading="Cities"
+               onSelectedItem={(city) => setSelectedCity(city)}
+            />
+         </div>
       </main>
    );
 }
