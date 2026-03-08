@@ -1,7 +1,5 @@
-import React from 'react';
-
 import './ExpensesFilter.css';
-import { ExpenseFilterProps } from '../../interfaces';
+import type { ExpenseFilterProps } from '../../interfaces';
 
 export default function ExpensesFilter(props: ExpenseFilterProps) {
    const dropdownChangeHandler = (

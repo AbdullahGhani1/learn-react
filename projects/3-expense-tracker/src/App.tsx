@@ -3,7 +3,7 @@ import './App.css';
 
 import Expenses from './components/Expenses/Expenses';
 import NewExpense from './components/NewExpense/NewExpense';
-import { ExpenseFormData } from './interfaces';
+import type { ExpenseFormData } from './interfaces';
 const dummyExpenses = [
    {
       id: 1,
@@ -28,7 +28,7 @@ function App() {
    const [expenses, setExpenses] = useState(dummyExpenses);
    const addExpenseHandler = (expense: ExpenseFormData) => {
       setExpenses((prevExpenses) => {
-         return [expense, ...prevExpenses];
+         return [{ id: Math.random(), ...expense }, ...prevExpenses];
       });
    };
    return (
