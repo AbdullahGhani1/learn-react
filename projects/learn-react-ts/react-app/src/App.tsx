@@ -44,6 +44,7 @@ function App() {
       'Westlake',
    ];
    const handleSelectedItem = (item: string) => {
+      setSelectedCity(item);
       console.log(item);
    };
    return (
@@ -75,7 +76,7 @@ function App() {
          <div className="content-grid">
             {/* Left Column */}
             <div>
-               <div className="card">
+               <div className="app-card">
                   <p className="card-label">About</p>
                   <ExpandableText maxChars={200}>
                      Ohio is a state in the Midwestern United States, known for
@@ -101,7 +102,7 @@ function App() {
             <ListGroup
                items={ohioCities}
                heading="Cities"
-               onSelectedItem={(city) => setSelectedCity(city)}
+               onSelectedItem={(city) => handleSelectedItem(city)}
             />
          </div>
       </main>
