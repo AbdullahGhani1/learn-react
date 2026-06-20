@@ -1,1 +1,4 @@
+# Remove .vscode and .DS_Store from the commit if accidentally staged
+git diff --cached --name-only | grep -E '(^|/)\.vscode(/|$)|(^|/)\.DS_Store$' | xargs -r git rm --cached -r --quiet 2>/dev/null || true
+
 bunx lint-staged
