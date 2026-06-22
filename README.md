@@ -122,6 +122,27 @@ Within each project directory:
 | `bun run preview` | Preview production build |
 | `bun run lint`    | Lint project files       |
 
+## 🚀 Live Demos
+
+Each project is automatically deployed to Surge on push to `main`. Only projects with file changes are redeployed.
+
+| Project                    | Live Demo                                                                |
+| -------------------------- | ------------------------------------------------------------------------ |
+| Tailwind Config            | [ag-tailwind-config.surge.sh](https://ag-tailwind-config.surge.sh)       |
+| Background Changer         | [ag-ngchanger.surge.sh](https://ag-ngchanger.surge.sh)                   |
+| Password Generator         | [ag-password-generator.surge.sh](https://ag-password-generator.surge.sh) |
+| Currency Converter         | [ag-currency-convertor.surge.sh](https://ag-currency-convertor.surge.sh) |
+| React Router               | [ag-react-router.surge.sh](https://ag-react-router.surge.sh)             |
+| Pizza Menu                 | [ag-pizza-menu.surge.sh](https://ag-pizza-menu.surge.sh)                 |
+| Steps                      | [ag-steps.surge.sh](https://ag-steps.surge.sh)                           |
+| Traveling List             | [ag-traveling-list.surge.sh](https://ag-traveling-list.surge.sh)         |
+| Expense Tracker            | [ag-expense-tracker.surge.sh](https://ag-expense-tracker.surge.sh)       |
+| Course Goal                | [ag-course-goal.surge.sh](https://ag-course-goal.surge.sh)               |
+| User Data                  | [ag-user-data.surge.sh](https://ag-user-data.surge.sh)                   |
+| User Login                 | [ag-user-login.surge.sh](https://ag-user-login.surge.sh)                 |
+| React App (TS + Bootstrap) | [ag-react-app.surge.sh](https://ag-react-app.surge.sh)                   |
+| React Essential            | [ag-react-essential.surge.sh](https://ag-react-essential.surge.sh)       |
+
 ## 🎓 Projects
 
 ### 00_react - React Fundamentals
@@ -136,15 +157,15 @@ Understanding React's core principles by building a mini React implementation.
 
 #### 03. Tailwind Config
 
-Integrating Tailwind CSS with React for utility-first styling.
+Integrating Tailwind CSS with React for utility-first styling. | [Live](https://ag-tailwind-config.surge.sh)
 
 #### 04. Background Changer
 
-Working with state and event handlers to dynamically change UI.
+Working with state and event handlers to dynamically change UI. | [Live](https://ag-ngchanger.surge.sh)
 
 #### 05. Password Generator
 
-**Concepts**: useState, useCallback, useRef, useEffect
+**Concepts**: useState, useCallback, useRef, useEffect | [Live](https://ag-password-generator.surge.sh)
 
 - Generate secure random passwords
 - Copy to clipboard functionality
@@ -152,7 +173,7 @@ Working with state and event handlers to dynamically change UI.
 
 #### 06. Currency Converter
 
-**Concepts**: Custom hooks, API integration, controlled components
+**Concepts**: Custom hooks, API integration, controlled components | [Live](https://ag-currency-convertor.surge.sh)
 
 - Real-time currency conversion
 - Custom `useCurrencyInfo` hook
@@ -160,7 +181,7 @@ Working with state and event handlers to dynamically change UI.
 
 #### 07. React Router
 
-**Concepts**: React Router v7, routing, navigation
+**Concepts**: React Router v7, routing, navigation | [Live](https://ag-react-router.surge.sh)
 
 - Multi-page application setup
 - Nested routes
@@ -170,14 +191,14 @@ Working with state and event handlers to dynamically change UI.
 
 #### 03. Pizza Menu
 
-**Concepts**: Component composition, props, conditional rendering
+**Concepts**: Component composition, props, conditional rendering | [Live](https://ag-pizza-menu.surge.sh)
 
 - Menu display with availability status
 - Component-based architecture
 
 #### 05. Steps
 
-**Concepts**: State management, multi-step forms
+**Concepts**: State management, multi-step forms | [Live](https://ag-steps.surge.sh)
 
 - Step-by-step navigation
 - State persistence
@@ -186,7 +207,7 @@ Working with state and event handlers to dynamically change UI.
 
 #### 3. Expense Tracker
 
-**Concepts**: Lists, keys, state lifting, derived state
+**Concepts**: Lists, keys, state lifting, derived state | [Live](https://ag-expense-tracker.surge.sh)
 
 - Add and filter expenses
 - Chart visualization
@@ -194,14 +215,14 @@ Working with state and event handlers to dynamically change UI.
 
 #### 4. Course Goal
 
-**Concepts**: CSS modules, styled components, dynamic styling
+**Concepts**: CSS modules, styled components, dynamic styling | [Live](https://ag-course-goal.surge.sh)
 
 - Goal management
 - Form validation with visual feedback
 
 #### 5. User Data
 
-**Concepts**: Portals, refs, forward refs
+**Concepts**: Portals, refs, forward refs | [Live](https://ag-user-data.surge.sh)
 
 - User data management
 - Modal dialogs using portals
@@ -209,17 +230,28 @@ Working with state and event handlers to dynamically change UI.
 
 #### 6. User Login
 
-**Concepts**: useEffect, useReducer, Context API
+**Concepts**: useEffect, useReducer, Context API | [Live](https://ag-user-login.surge.sh)
 
 - Authentication flow
 - Side effects management
 - Local storage integration
 
+#### 07. Traveling List
+
+**Concepts**: State lifting, derived state, lists | [Live](https://ag-traveling-list.surge.sh)
+
+- Packing list manager
+- Item tracking with packed/unpacked state
+
 ### learn-react-ts - TypeScript Integration
 
 #### React App
 
-Basic TypeScript + React patterns with Bootstrap integration.
+Basic TypeScript + React patterns with Bootstrap integration. | [Live](https://ag-react-app.surge.sh)
+
+#### React Essential
+
+Core React essentials with TypeScript. | [Live](https://ag-react-essential.surge.sh)
 
 #### Game Grid
 
