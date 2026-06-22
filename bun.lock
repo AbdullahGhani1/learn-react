@@ -138,6 +138,26 @@
         "vite": "^7.3.1",
       },
     },
+    "projects/01-Getting_Started/todo": {
+      "name": "todo",
+      "version": "0.1.0",
+      "dependencies": {
+        "@testing-library/jest-dom": "^5.16.5",
+        "@testing-library/react": "^13.4.0",
+        "@testing-library/user-event": "^13.5.0",
+        "react": "^18.2.0",
+        "react-dom": "^18.2.0",
+        "react-scripts": "5.0.1",
+        "web-vitals": "^2.1.4",
+      },
+      "devDependencies": {
+        "@types/react": "^19.0.10",
+        "@types/react-dom": "^19.0.4",
+        "@vitejs/plugin-react": "^4.7.0",
+        "typescript": "~5.8.3",
+        "vite": "^7.3.1",
+      },
+    },
     "projects/01_react_dev/03-pizza-menu": {
       "name": "03-pizza-menu",
       "version": "0.0.0",
@@ -180,27 +200,7 @@
         "vite": "^7.3.1",
       },
     },
-    "projects/1-Getting_Started/todo": {
-      "name": "todo",
-      "version": "0.1.0",
-      "dependencies": {
-        "@testing-library/jest-dom": "^5.16.5",
-        "@testing-library/react": "^13.4.0",
-        "@testing-library/user-event": "^13.5.0",
-        "react": "^18.2.0",
-        "react-dom": "^18.2.0",
-        "react-scripts": "5.0.1",
-        "web-vitals": "^2.1.4",
-      },
-      "devDependencies": {
-        "@types/react": "^19.0.10",
-        "@types/react-dom": "^19.0.4",
-        "@vitejs/plugin-react": "^4.7.0",
-        "typescript": "~5.8.3",
-        "vite": "^7.3.1",
-      },
-    },
-    "projects/3-expense-tracker": {
+    "projects/03-expense-tracker": {
       "name": "3-expense-tracker",
       "version": "0.0.0",
       "dependencies": {
@@ -215,7 +215,7 @@
         "vite": "^7.3.1",
       },
     },
-    "projects/4-course-goal": {
+    "projects/04-course-goal": {
       "name": "4-course-goal",
       "version": "0.0.0",
       "dependencies": {
@@ -232,7 +232,7 @@
         "vite": "^7.3.1",
       },
     },
-    "projects/5-user-data": {
+    "projects/05-user-data": {
       "name": "5-user-data",
       "version": "0.0.0",
       "dependencies": {
@@ -247,7 +247,7 @@
         "vite": "^7.3.1",
       },
     },
-    "projects/6-user-login": {
+    "projects/06-user-login": {
       "name": "6-user-login",
       "version": "0.0.0",
       "dependencies": {
@@ -260,6 +260,27 @@
         "@vitejs/plugin-react": "^4.7.0",
         "typescript": "~5.8.3",
         "vite": "^7.3.1",
+      },
+    },
+    "projects/07-traveling-list": {
+      "name": "traveling-list",
+      "version": "0.0.0",
+      "dependencies": {
+        "react": "^18.3.1",
+        "react-dom": "^18.3.1",
+      },
+      "devDependencies": {
+        "@eslint/js": "^9.17.0",
+        "@types/react": "^18.3.18",
+        "@types/react-dom": "^18.3.5",
+        "@vitejs/plugin-react": "^4.3.4",
+        "eslint": "^9.17.0",
+        "eslint-plugin-react-hooks": "^5.0.0",
+        "eslint-plugin-react-refresh": "^0.4.16",
+        "globals": "^15.14.0",
+        "typescript": "~5.6.2",
+        "typescript-eslint": "^8.18.2",
+        "vite": "^6.0.5",
       },
     },
     "projects/learn-react-ts/react-app": {
@@ -309,27 +330,6 @@
         "vite": "^7.3.1",
       },
     },
-    "projects/traveling-list": {
-      "name": "traveling-list",
-      "version": "0.0.0",
-      "dependencies": {
-        "react": "^18.3.1",
-        "react-dom": "^18.3.1",
-      },
-      "devDependencies": {
-        "@eslint/js": "^9.17.0",
-        "@types/react": "^18.3.18",
-        "@types/react-dom": "^18.3.5",
-        "@vitejs/plugin-react": "^4.3.4",
-        "eslint": "^9.17.0",
-        "eslint-plugin-react-hooks": "^5.0.0",
-        "eslint-plugin-react-refresh": "^0.4.16",
-        "globals": "^15.14.0",
-        "typescript": "~5.6.2",
-        "typescript-eslint": "^8.18.2",
-        "vite": "^6.0.5",
-      },
-    },
   },
   "packages": {
     "03-pizza-menu": ["03-pizza-menu@workspace:projects/01_react_dev/03-pizza-menu"],
@@ -346,13 +346,13 @@
 
     "07-react-router": ["07-react-router@workspace:projects/00_react/07-react-router"],
 
-    "3-expense-tracker": ["3-expense-tracker@workspace:projects/3-expense-tracker"],
+    "3-expense-tracker": ["3-expense-tracker@workspace:projects/03-expense-tracker"],
 
-    "4-course-goal": ["4-course-goal@workspace:projects/4-course-goal"],
+    "4-course-goal": ["4-course-goal@workspace:projects/04-course-goal"],
 
-    "5-user-data": ["5-user-data@workspace:projects/5-user-data"],
+    "5-user-data": ["5-user-data@workspace:projects/05-user-data"],
 
-    "6-user-login": ["6-user-login@workspace:projects/6-user-login"],
+    "6-user-login": ["6-user-login@workspace:projects/06-user-login"],
 
     "@adobe/css-tools": ["@adobe/css-tools@4.4.4", "", {}, "sha512-Elp+iwUx5rN5+Y8xLt5/GRoG20WGoDCQ/1Fb+1LiGtvwbDavuSk0jhD/eZdckHAuzcDzccnkv+rEjyWfRx18gg=="],
 
@@ -2742,7 +2742,7 @@
 
     "to-regex-range": ["to-regex-range@5.0.1", "", { "dependencies": { "is-number": "^7.0.0" } }, "sha512-65P7iz6X5yEr1cwcgvQxbbIw7Uk3gOy5dIdtZ4rDveLqhrdJP+Li/Hx6tyK0NEb+2GCyneCMJiGqrADCSNk8sQ=="],
 
-    "todo": ["todo@workspace:projects/1-Getting_Started/todo"],
+    "todo": ["todo@workspace:projects/01-Getting_Started/todo"],
 
     "toidentifier": ["toidentifier@1.0.1", "", {}, "sha512-o5sSPKEkg/DIQNmH43V0/uerLrpzVedkUh8tGNvaeXpfpuwjKenlSox/2O/BTlZUtEe+JG7s5YhEz608PlAHRA=="],
 
@@ -2750,7 +2750,7 @@
 
     "tr46": ["tr46@1.0.1", "", { "dependencies": { "punycode": "^2.1.0" } }, "sha512-dTpowEjclQ7Kgx5SdBkqRzVhERQXov8/l9Ft9dVM9fmg0W0KQSVaXX9T4i6twCPNtYiZM53lpSSUAwJbFPOHxA=="],
 
-    "traveling-list": ["traveling-list@workspace:projects/traveling-list"],
+    "traveling-list": ["traveling-list@workspace:projects/07-traveling-list"],
 
     "tryer": ["tryer@1.0.1", "", {}, "sha512-c3zayb8/kWWpycWYg87P71E1S1ZL6b6IJxfb5fvsUgsf0S2MVGaDhDXXjDMpdCpfWXqptc+4mXwmiy1ypXqRAA=="],
 

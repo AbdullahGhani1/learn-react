@@ -4,100 +4,90 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      deploy_all:
-        description: Deploy all projects regardless of changes
-        type: boolean
-        default: true
 
 jobs:
-  detect-changes:
+  deploy:
     runs-on: ubuntu-latest
-    outputs:
-      matrix: ${{ steps.set-matrix.outputs.matrix }}
-      has_changes: ${{ steps.set-matrix.outputs.has_changes }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - path: projects/00_react/03-tailwind-config
+            name: tailwind-config
+            domain: ag-tailwind-config.surge.sh
+          - path: projects/00_react/04-ngChanger
+            name: ngchanger
+            domain: ag-ngchanger.surge.sh
+          - path: projects/00_react/05-password-generator
+            name: password-generator
+            domain: ag-password-generator.surge.sh
+          - path: projects/00_react/06-currency-convertor
+            name: currency-convertor
+            domain: ag-currency-convertor.surge.sh
+          - path: projects/00_react/07-react-router
+            name: react-router
+            domain: ag-react-router.surge.sh
+          - path: projects/01_react_dev/03-pizza-menu
+            name: pizza-menu
+            domain: ag-pizza-menu.surge.sh
+          - path: projects/01_react_dev/05-steps
+            name: steps
+            domain: ag-steps.surge.sh
+          - path: projects/03-expense-tracker
+            name: expense-tracker
+            domain: ag-expense-tracker.surge.sh
+          - path: projects/04-course-goal
+            name: course-goal
+            domain: ag-course-goal.surge.sh
+          - path: projects/05-user-data
+            name: user-data
+            domain: ag-user-data.surge.sh
+          - path: projects/06-user-login
+            name: user-login
+            domain: ag-user-login.surge.sh
+          - path: projects/07-traveling-list
+            name: traveling-list
+            domain: ag-traveling-list.surge.sh
+          - path: projects/learn-react-ts/react-app
+            name: react-app
+            domain: ag-react-app.surge.sh
+          - path: projects/react-essential
+            name: react-essential
+            domain: ag-react-essential.surge.sh
+
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
 
-      - id: set-matrix
-        shell: bash
+      - name: Check for changes
+        id: changed
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.deploy_all }}" = "true" ]; then
-            CHANGED=$(git ls-files)
-            echo "Manual trigger: deploying all projects"
-          elif git rev-parse HEAD~1 >/dev/null 2>&1; then
-            CHANGED=$(git diff --name-only HEAD~1 HEAD)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "deploy=true" >> $GITHUB_OUTPUT
+          elif git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -q "^${{ matrix.path }}/"; then
+            echo "deploy=true" >> $GITHUB_OUTPUT
           else
-            CHANGED=$(git ls-files)
+            echo "deploy=false" >> $GITHUB_OUTPUT
           fi
-
-          echo "Changed files:"
-          echo "$CHANGED"
-
-          PROJECTS='[
-            {"path":"projects/00_react/03-tailwind-config","name":"tailwind-config","domain":"ag-tailwind-config.surge.sh"},
-            {"path":"projects/00_react/04-ngChanger","name":"ngchanger","domain":"ag-ngchanger.surge.sh"},
-            {"path":"projects/00_react/05-password-generator","name":"password-generator","domain":"ag-password-generator.surge.sh"},
-            {"path":"projects/00_react/06-currency-convertor","name":"currency-convertor","domain":"ag-currency-convertor.surge.sh"},
-            {"path":"projects/00_react/07-react-router","name":"react-router","domain":"ag-react-router.surge.sh"},
-            {"path":"projects/01_react_dev/03-pizza-menu","name":"pizza-menu","domain":"ag-pizza-menu.surge.sh"},
-            {"path":"projects/01_react_dev/05-steps","name":"steps","domain":"ag-steps.surge.sh"},
-            {"path":"projects/03-expense-tracker","name":"expense-tracker","domain":"ag-expense-tracker.surge.sh"},
-            {"path":"projects/04-course-goal","name":"course-goal","domain":"ag-course-goal.surge.sh"},
-            {"path":"projects/05-user-data","name":"user-data","domain":"ag-user-data.surge.sh"},
-            {"path":"projects/06-user-login","name":"user-login","domain":"ag-user-login.surge.sh"},
-            {"path":"projects/07-traveling-list","name":"traveling-list","domain":"ag-traveling-list.surge.sh"},
-            {"path":"projects/learn-react-ts/react-app","name":"react-app","domain":"ag-react-app.surge.sh"},
-            {"path":"projects/react-essential","name":"react-essential","domain":"ag-react-essential.surge.sh"}
-          ]'
-
-          INCLUDE="[]"
-          while IFS= read -r project; do
-            path=$(echo "$project" | jq -r '.path')
-            if echo "$CHANGED" | grep -q "^${path}/"; then
-              INCLUDE=$(echo "$INCLUDE" | jq -c --argjson p "$project" '. += [$p]')
-            fi
-          done < <(echo "$PROJECTS" | jq -c '.[]')
-
-          echo "Projects to deploy:"
-          echo "$INCLUDE" | jq .
-
-          if [ "$INCLUDE" = "[]" ]; then
-            echo "has_changes=false" >> $GITHUB_OUTPUT
-            echo 'matrix={"include":[]}' >> $GITHUB_OUTPUT
-          else
-            echo "has_changes=true" >> $GITHUB_OUTPUT
-            MATRIX=$(printf '{"include":%s}' "$INCLUDE" | jq -c '.')
-            echo "matrix=$MATRIX" >> $GITHUB_OUTPUT
-          fi
-
-  deploy:
-    needs: detect-changes
-    if: needs.detect-changes.outputs.has_changes == 'true'
-    runs-on: ubuntu-latest
-    strategy:
-      matrix: ${{ fromJson(needs.detect-changes.outputs.matrix) }}
-      fail-fast: false
-    steps:
-      - uses: actions/checkout@v4
 
       - uses: oven-sh/setup-bun@v2
+        if: steps.changed.outputs.deploy == 'true'
         with:
           bun-version: latest
 
       - name: Install dependencies
+        if: steps.changed.outputs.deploy == 'true'
         run: bun install
 
       - name: Build ${{ matrix.name }}
+        if: steps.changed.outputs.deploy == 'true'
         run: bun run build
         working-directory: ${{ matrix.path }}
 
-      - name: Add 200.html for SPA routing
-        run: cp dist/index.html dist/200.html
-        working-directory: ${{ matrix.path }}
-
       - name: Deploy ${{ matrix.name }} to Surge
-        run: npx surge dist ${{ matrix.domain }} --token ${{ secrets.SURGE_TOKEN }}
+        if: steps.changed.outputs.deploy == 'true'
+        run: |
+          cp dist/index.html dist/200.html
+          npx surge dist ${{ matrix.domain }} --token ${{ secrets.SURGE_TOKEN }}
         working-directory: ${{ matrix.path }}
