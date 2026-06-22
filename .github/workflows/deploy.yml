@@ -3,6 +3,12 @@ name: Deploy to Surge
 on:
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      deploy_all:
+        description: Deploy all projects regardless of changes
+        type: boolean
+        default: true
 
 jobs:
   detect-changes:
@@ -18,7 +24,10 @@ jobs:
       - id: set-matrix
         shell: bash
         run: |
-          if git rev-parse HEAD~1 >/dev/null 2>&1; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.deploy_all }}" = "true" ]; then
+            CHANGED=$(git ls-files)
+            echo "Manual trigger: deploying all projects"
+          elif git rev-parse HEAD~1 >/dev/null 2>&1; then
             CHANGED=$(git diff --name-only HEAD~1 HEAD)
           else
             CHANGED=$(git ls-files)
