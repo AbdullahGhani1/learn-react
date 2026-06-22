@@ -48,7 +48,7 @@ jobs:
           while IFS= read -r project; do
             path=$(echo "$project" | jq -r '.path')
             if echo "$CHANGED" | grep -q "^${path}/"; then
-              INCLUDE=$(echo "$INCLUDE" | jq --argjson p "$project" '. += [$p]')
+              INCLUDE=$(echo "$INCLUDE" | jq -c --argjson p "$project" '. += [$p]')
             fi
           done < <(echo "$PROJECTS" | jq -c '.[]')
 
@@ -57,10 +57,11 @@ jobs:
 
           if [ "$INCLUDE" = "[]" ]; then
             echo "has_changes=false" >> $GITHUB_OUTPUT
-            echo "matrix={\"include\":[]}" >> $GITHUB_OUTPUT
+            echo 'matrix={"include":[]}' >> $GITHUB_OUTPUT
           else
             echo "has_changes=true" >> $GITHUB_OUTPUT
-            echo "matrix=$(echo "{\"include\":$INCLUDE}")" >> $GITHUB_OUTPUT
+            MATRIX=$(printf '{"include":%s}' "$INCLUDE" | jq -c '.')
+            echo "matrix=$MATRIX" >> $GITHUB_OUTPUT
           fi
 
   deploy:
