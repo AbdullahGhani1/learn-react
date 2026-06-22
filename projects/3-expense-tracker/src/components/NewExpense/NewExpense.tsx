@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 import './NewExpense.css';
 import ExpenseForm from './ExpenseForm';
-import { ExpenseFormData } from '../../interfaces';
+import type { ExpenseFormData } from '../../interfaces';
 interface ExpenseFormProps {
    onAddExpense: (expense: ExpenseFormData) => void;
 }

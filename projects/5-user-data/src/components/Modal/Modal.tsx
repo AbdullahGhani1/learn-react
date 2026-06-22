@@ -1,5 +1,3 @@
-import React from 'react';
-
 import styles from './ErrorModal.module.css';
 import Button from '../UI/Button';
 import Card from '../UI/Card';

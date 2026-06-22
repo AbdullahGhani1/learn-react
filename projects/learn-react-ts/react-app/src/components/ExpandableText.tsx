@@ -1,24 +1,24 @@
 import { useState } from 'react';
 
-interface Props {
+interface ExpandableTextProps {
    children: string;
    maxChars?: number;
 }
-const ExpandableText = ({ children, maxChars = 10 }: Props) => {
+const ExpandableText = ({ children, maxChars = 180 }: ExpandableTextProps) => {
    const [isExpanded, setIsExpanded] = useState(false);
-   if (children.length <= maxChars) return <p>{children}</p>;
+   if (children.length <= maxChars)
+      return <p className="body-text">{children}</p>;
    const text = isExpanded ? children : children.substring(0, maxChars);
 
    return (
-      <p>
+      <p className="body-text expandable">
          {text} ....&nbsp;
+         {!isExpanded && <span className="fade-clip" />}
          <button
-            className="btn btn-dark "
-            onClick={() => {
-               setIsExpanded(!isExpanded);
-            }}
+            className="expand-btn"
+            onClick={() => setIsExpanded(!isExpanded)}
          >
-            {isExpanded ? 'Show Less' : 'Read More'}
+            {isExpanded ? 'Show less ↑' : 'Read more ↓'}
          </button>
       </p>
    );

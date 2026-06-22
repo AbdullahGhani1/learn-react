@@ -1,4 +1,518 @@
-@import '~bootstrap/scss/bootstrap';
+// ── 1. Google Fonts ──────────────────────────────────────────
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+
+$font-family-sans-serif: 'DM Sans', system-ui, sans-serif;
+$font-family-base: $font-family-sans-serif;
+$font-size-base: 0.9375rem; // 15px
+
+$primary: #6c63ff;
+$secondary: #64748b;
+$success: #22c55e;
+$danger: #ff4d6d;
+$warning: #f59e0b;
+$info: #38bdf8;
+$light: #f1f5f9;
+$dark: #1e1e2e;
+
+$border-radius: 0.75rem; // 12px
+$border-radius-sm: 0.5rem;
+$border-radius-lg: 1rem;
+$border-radius-pill: 9999px;
+
+$body-bg: #f8f9fc;
+$body-color: #1e1e2e;
+
+$card-border-color: rgba(0, 0, 0, 0.07);
+$card-bg: #ffffff;
+$card-cap-bg: transparent;
+$card-box-shadow:
+   0 1px 3px rgba(0, 0, 0, 0.06),
+   0 4px 16px rgba(108, 99, 255, 0.05);
+
+$input-bg: #f1f5f9;
+$input-border-color: rgba(0, 0, 0, 0.1);
+$input-focus-border-color: rgba(108, 99, 255, 0.5);
+$input-focus-box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.12);
+
+$btn-font-family: $font-family-base;
+$btn-font-weight: 500;
+$btn-border-radius: $border-radius-sm;
+$btn-padding-y: 0.5rem;
+$btn-padding-x: 1.125rem;
+
+$list-group-border-color: rgba(0, 0, 0, 0.07);
+$list-group-item-padding-y: 0.7rem;
+$list-group-item-padding-x: 1.25rem;
+$list-group-active-bg: rgba(108, 99, 255, 0.08);
+$list-group-active-color: #1e1e2e;
+$list-group-active-border-color: rgba(108, 99, 255, 0.2);
+$list-group-hover-bg: #f8f9fc;
+
+$alert-border-radius: $border-radius;
+$alert-padding-y: 0.875rem;
+$alert-padding-x: 1.125rem;
+
+// ── 3. Bootstrap Core ────────────────────────────────────────
+@import 'bootstrap/scss/bootstrap';
+
+// ── 4. Design Tokens ─────────────────────────────────────────
+
+:root {
+   // Surfaces
+   --bg: #{$body-bg};
+   --surface: #ffffff;
+   --surface2: #f1f5f9;
+   --surface3: #e8edf5;
+
+   // Borders
+   --border: rgba(0, 0, 0, 0.07);
+   --border-md: rgba(0, 0, 0, 0.12);
+
+   // Brand
+   --accent: #{$primary};
+   --accent-bg: rgba(108, 99, 255, 0.08);
+   --accent-border: rgba(108, 99, 255, 0.25);
+   --danger: #{$danger};
+
+   // Typography
+   --text: #1e1e2e;
+   --text-soft: #4a4a6a;
+   --muted: #8a8aaa;
+
+   // Typography families
+   --font-head: 'Syne', sans-serif;
+   --font-body: 'DM Sans', sans-serif;
+
+   // Spacing & shape
+   --radius: 0.75rem;
+   --radius-sm: 0.5rem;
+   --radius-pill: 9999px;
+
+   // Shadows
+   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+   --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(108, 99, 255, 0.05);
+   --shadow-md: 0 4px 24px rgba(108, 99, 255, 0.1);
+}
+
+// ── 5. Base ───────────────────────────────────────────────────
+
+*,
+*::before,
+*::after {
+   box-sizing: border-box;
+}
+
+body {
+   background-color: var(--bg);
+   color: var(--text);
+   font-family: var(--font-body);
+   font-size: $font-size-base;
+   line-height: 1.65;
+   -webkit-font-smoothing: antialiased;
+   min-height: 100vh;
+}
+
+// ── 6. Utilities ──────────────────────────────────────────────
+
 .cursor-pointer {
-   cursor: pointer !important;
+   cursor: pointer;
+}
+
+.font-head {
+   font-family: var(--font-head);
+}
+
+.text-accent {
+   color: var(--accent);
+}
+.text-soft {
+   color: var(--text-soft);
+}
+.text-muted-custom {
+   color: var(--muted);
+}
+
+.surface-2 {
+   background-color: var(--surface2);
+}
+.surface-3 {
+   background-color: var(--surface3);
+}
+
+// ── 7. Layout ─────────────────────────────────────────────────
+
+.app-root {
+   max-width: 1100px;
+   margin-inline: auto;
+   padding: 48px 24px 80px;
+}
+
+.content-grid {
+   display: grid;
+   grid-template-columns: 1fr 360px;
+   gap: 32px;
+   align-items: start;
+
+   @include media-breakpoint-down(md) {
+      grid-template-columns: 1fr;
+   }
+}
+
+// ── 8. Header ─────────────────────────────────────────────────
+
+.app-header {
+   display: flex;
+   align-items: flex-start;
+   justify-content: space-between;
+   flex-wrap: wrap;
+   gap: 24px;
+   margin-bottom: 48px;
+   padding-bottom: 28px;
+   border-bottom: 1px solid var(--border);
+}
+
+.header-eyebrow {
+   font-family: var(--font-head);
+   font-size: 11px;
+   font-weight: 600;
+   letter-spacing: 0.18em;
+   text-transform: uppercase;
+   color: var(--accent);
+   margin-bottom: 8px;
+}
+
+.header-title {
+   font-family: var(--font-head);
+   font-size: clamp(1.875rem, 5vw, 3rem);
+   font-weight: 800;
+   line-height: 1.1;
+   color: var(--text);
+   margin-bottom: 0;
+
+   span {
+      color: var(--accent);
+   }
+}
+
+.header-actions {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   padding-top: 6px;
+   flex-shrink: 0;
+}
+
+// ── 9. Card ───────────────────────────────────────────────────
+
+.app-card {
+   background: var(--surface);
+   border: 1px solid var(--border);
+   border-radius: var(--radius);
+   padding: 28px;
+   box-shadow: var(--shadow);
+   transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+
+   &:hover {
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-md);
+   }
+}
+
+.card-label {
+   font-family: var(--font-head);
+   font-size: 10px;
+   font-weight: 700;
+   letter-spacing: 0.16em;
+   text-transform: uppercase;
+   color: var(--muted);
+   margin-bottom: 14px;
+}
+
+.section-divider {
+   border: none;
+   border-top: 1px solid var(--border);
+   margin: 24px 0;
+}
+
+// ── 10. Button ────────────────────────────────────────────────
+
+.app-btn {
+   font-family: var(--font-body) !important;
+   font-weight: 500 !important;
+   border-radius: var(--radius-sm) !important;
+   font-size: 13.5px !important;
+   letter-spacing: 0.01em !important;
+   transition: all 0.18s ease !important;
+
+   &:active {
+      transform: translateY(1px);
+   }
+}
+
+.bottom-row {
+   display: flex;
+   align-items: center;
+   flex-wrap: wrap;
+   gap: 10px;
+   margin-top: 20px;
+}
+
+// ── 11. Like Button ───────────────────────────────────────────
+
+.like-btn {
+   display: inline-flex;
+   align-items: center;
+   gap: 7px;
+   background: var(--surface2);
+   border: 1px solid var(--border-md);
+   border-radius: var(--radius-pill);
+   padding: 7px 16px;
+   cursor: pointer;
+   color: var(--muted);
+   font-family: var(--font-body);
+   font-size: 13px;
+   font-weight: 500;
+   transition: all 0.2s ease;
+   line-height: 1;
+
+   &:hover {
+      border-color: $danger;
+      color: $danger;
+      background: rgba(255, 77, 109, 0.06);
+   }
+
+   &--active {
+      border-color: $danger;
+      color: $danger;
+      background: rgba(255, 77, 109, 0.06);
+   }
+}
+
+// ── 12. Alert ─────────────────────────────────────────────────
+
+.app-alert {
+   background: var(--accent-bg) !important;
+   border: 1px solid var(--accent-border) !important;
+   border-radius: var(--radius) !important;
+   color: var(--text-soft) !important;
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   font-size: 14px;
+   margin-top: 16px;
+
+   .alert-icon {
+      font-size: 16px;
+      color: var(--accent);
+      flex-shrink: 0;
+   }
+
+   .btn-close {
+      opacity: 0.45;
+      &:hover {
+         opacity: 0.75;
+      }
+   }
+}
+
+// ── 13. Expandable Text ───────────────────────────────────────
+
+.body-text {
+   font-size: 14.5px;
+   color: var(--text-soft);
+   line-height: 1.8;
+   font-weight: 300;
+}
+
+.expand-btn {
+   background: none;
+   border: none;
+   color: var(--accent);
+   font-family: var(--font-body);
+   font-size: 13px;
+   font-weight: 500;
+   cursor: pointer;
+   padding: 0;
+   margin-left: 6px;
+   display: inline;
+   transition: opacity 0.2s;
+
+   &:hover {
+      opacity: 0.65;
+   }
+}
+
+// ── 14. City List ─────────────────────────────────────────────
+
+.list-section {
+   background: var(--surface);
+   border: 1px solid var(--border);
+   border-radius: var(--radius);
+   box-shadow: var(--shadow);
+   overflow: hidden;
+}
+
+.list-header {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   padding: 20px 24px 16px;
+   border-bottom: 1px solid var(--border);
+}
+
+.list-heading {
+   font-family: var(--font-head);
+   font-size: 15px;
+   font-weight: 700;
+   color: var(--text);
+   margin: 0;
+}
+
+.list-badge {
+   background: var(--accent-bg);
+   color: var(--accent);
+   font-family: var(--font-head);
+   font-size: 11px;
+   font-weight: 700;
+   padding: 3px 10px;
+   border-radius: var(--radius-pill);
+}
+
+.search-wrap {
+   position: relative;
+   padding: 10px 14px;
+   border-bottom: 1px solid var(--border);
+}
+
+.search-icon {
+   position: absolute;
+   left: 26px;
+   top: 50%;
+   transform: translateY(-50%);
+   color: var(--muted);
+   font-size: 18px;
+   pointer-events: none;
+   line-height: 1;
+}
+
+.search-input {
+   width: 100%;
+   background: var(--surface2);
+   border: 1px solid var(--border-md);
+   border-radius: var(--radius-sm);
+   padding: 9px 12px 9px 34px;
+   color: var(--text);
+   font-family: var(--font-body);
+   font-size: 13.5px;
+   outline: none;
+   transition:
+      border-color 0.18s,
+      box-shadow 0.18s;
+
+   &:focus {
+      border-color: rgba(108, 99, 255, 0.45);
+      box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.1);
+   }
+
+   &::placeholder {
+      color: var(--muted);
+   }
+}
+
+.city-list {
+   list-style: none;
+   padding: 6px 0;
+   margin: 0;
+   max-height: 420px;
+   overflow-y: auto;
+
+   // Custom scrollbar
+   &::-webkit-scrollbar {
+      width: 4px;
+   }
+   &::-webkit-scrollbar-track {
+      background: transparent;
+   }
+   &::-webkit-scrollbar-thumb {
+      background: var(--surface3);
+      border-radius: 4px;
+   }
+}
+
+.city-item {
+   display: flex;
+   align-items: center;
+   gap: 14px;
+   padding: 10px 24px;
+   cursor: pointer;
+   border-left: 2px solid transparent;
+   transition:
+      background 0.15s ease,
+      border-color 0.15s ease;
+
+   &:hover {
+      background: var(--surface2);
+   }
+
+   &--active {
+      background: var(--accent-bg);
+      border-left-color: var(--accent);
+
+      .city-index {
+         color: var(--accent);
+      }
+      .city-name {
+         color: var(--text);
+         font-weight: 500;
+      }
+   }
+}
+
+.city-index {
+   font-family: var(--font-head);
+   font-size: 10px;
+   font-weight: 700;
+   color: var(--muted);
+   width: 20px;
+   flex-shrink: 0;
+   letter-spacing: 0.03em;
+}
+
+.city-name {
+   flex: 1;
+   font-size: 13.5px;
+   font-weight: 400;
+   color: var(--text-soft);
+}
+
+.city-check {
+   color: var(--accent);
+   font-size: 12px;
+   font-weight: 700;
+}
+
+.empty-state {
+   padding: 32px 24px;
+   color: var(--muted);
+   font-size: 13.5px;
+   text-align: center;
+}
+
+// ── 15. Selected Toast ────────────────────────────────────────
+
+.selected-toast {
+   margin-top: 16px;
+   padding: 11px 16px;
+   background: var(--accent-bg);
+   border: 1px solid var(--accent-border);
+   border-radius: var(--radius-sm);
+   font-size: 13px;
+   color: var(--text-soft);
+
+   strong {
+      color: var(--accent);
+      font-weight: 600;
+   }
 }

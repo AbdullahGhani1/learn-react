@@ -1,30 +1,49 @@
 {
-  "name": "learn-react",
-  "module": "index.ts",
-  "type": "module",
-  "scripts": {
-    "dev": "bun dev index.ts",
-    "format": "prettier --write .",
-    "prepare": "husky",
-    "lint": "eslint ."
-  },
-  "private": true,
-  "workspaces": [
-    "projects/**"
-  ],
-  "devDependencies": {
-    "@eslint/eslintrc": "^3.3.1",
-    "@types/bun": "latest",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-config-standard": "^17.1.0",
-    "eslint-plugin-react-hooks": "^7.0.1",
-    "eslint-plugin-react-refresh": "^0.4.24",
-    "eslint-plugin-tailwindcss": "^3.18.2",
-    "husky": "^9.1.7",
-    "prettier": "^3.6.2",
-    "typescript-eslint": "^8.46.4"
-  },
-  "peerDependencies": {
-    "typescript": "^5"
-  }
+   "name": "learn-react",
+   "module": "index.ts",
+   "type": "module",
+   "scripts": {
+      "dev": "bun dev index.ts",
+      "format": "prettier --write .",
+      "prepare": "husky",
+      "lint": "eslint .",
+      "04-ngchanger": "bun run --cwd projects/00_react/04-ngChanger dev",
+      "03-tailwind-config": "bun run --cwd projects/00_react/03-tailwind-config dev",
+      "06-currency-convertor": "bun run --cwd projects/00_react/06-currency-convertor dev",
+      "05-password-generator": "bun run --cwd projects/00_react/05-password-generator dev",
+      "07-react-router": "bun run --cwd projects/00_react/07-react-router dev",
+      "03-pizza-menu": "bun run --cwd projects/01_react_dev/03-pizza-menu dev",
+      "05-steps": "bun run --cwd projects/01_react_dev/05-steps dev",
+      "todo": "bun run --cwd projects/1-Getting_Started/todo start",
+      "3-expense-tracker": "bun run --cwd projects/3-expense-tracker dev",
+      "4-course-goal": "bun run --cwd projects/4-course-goal dev",
+      "5-user-data": "bun run --cwd projects/5-user-data dev",
+      "6-user-login": "bun run --cwd projects/6-user-login dev",
+      "react-app": "bun run --cwd projects/learn-react-ts/react-app dev",
+      "react-essential": "bun run --cwd projects/react-essential dev",
+      "07-traveling-list": "bun run --cwd projects/07-traveling-list dev"
+   },
+   "private": true,
+   "workspaces": [
+      "projects/*",
+      "projects/*/*"
+   ],
+   "devDependencies": {
+      "@eslint/eslintrc": "^3.3.1",
+      "@types/bun": "latest",
+      "@vitejs/plugin-react": "^5.1.4",
+      "eslint-config-prettier": "^10.1.8",
+      "eslint-config-standard": "^17.1.0",
+      "eslint-plugin-react": "^7.37.5",
+      "eslint-plugin-react-hooks": "^7.0.1",
+      "eslint-plugin-react-refresh": "^0.4.24",
+      "eslint-plugin-tailwindcss": "^3.18.2",
+      "husky": "^9.1.7",
+      "prettier": "^3.6.2",
+      "typescript-eslint": "^8.46.4",
+      "vite": "^7.3.1"
+   },
+   "peerDependencies": {
+      "typescript": "^5"
+   }
 }
